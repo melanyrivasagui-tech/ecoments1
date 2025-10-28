@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuidemos el Medio Ambiente</title>
+    <style>
+        /* ======== ESTILOS GENERALES ======== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 20px 10px;
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: slideDown 1s ease;
+        }
+
+        /* ======== MENÚ ======== */
+        nav {
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            gap: 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffeb3b;
+            transform: scale(1.1);
+        }
+
+        /* ======== SECCIÓN PRINCIPAL ======== */
+        section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        section h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        section p {
+            font-size: 1.2em;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            animation: fadeIn 2s ease;
+        }
+
+        /* ======== GALERÍA ======== */
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            padding: 0 15px;
+        }
+
+        .galeria img {
+            width: 300px;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 25px rgba(255, 255, 255, 0.6);
+        }
+
+        /* ======== BOTÓN INTERACTIVO ======== */
+        button {
+            background: #ffeb3b;
+            color: #333;
+            border: none;
+            padding: 12px 25px;
+            margin-top: 25px;
+            font-size: 1.1em;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #fff176;
+            transform: scale(1.05);
+        }
+
+        #mensaje {
+            font-size: 1.3em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* ======== PIE DE PÁGINA ======== */
+        footer {
+            background-color: rgba(0, 0, 0, 0.4);
+            text-align: center;
+            padding: 20px;
+            font-size: 1em;
+            margin-top: 40px;
+            font-style: italic;
+        }
+
+        /* ======== ANIMACIONES ======== */
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        @keyframes slideDown {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+    </style>
+</head>
+<body>
+    <header>🌿 Cuidemos el Medio Ambiente 🌎</header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#galeria">Galería</a>
+        <a href="#accion">Acción</a>
+    </nav>
+
+    <section id="inicio">
+        <h2>Pequeñas acciones, grandes cambios</h2>
+        <p>Cuidar el medio ambiente es proteger nuestro futuro. Cada árbol plantado, cada botella reciclada y cada acción responsable cuenta para tener un planeta más limpio y verde.</p>
+    </section>
+
+    <section id="galeria" class="galeria">
+        <img src="img/plantando.jpeg" alt= "plantando un árbol">
+        <img src="img/reciclaje.jpg" alt= "reciclaje">
+        <img src="img/cuidadodelplaneta.jpg" alt= "Cuidando el planeta">
+    </section>
+
+    <section id="accion">
+        <h2>¡Actúa hoy!</h2>
+        <p>Haz clic en el botón para recibir un mensaje ecológico y escuchar un sonido de la naturaleza 🌳.</p>
+        <button onclick="mostrarMensaje()">💚 ¡Cuidemos juntos el planeta!</button>
+        <p id="mensaje"></p>
+    </section>
+
+    <footer>Creado con amor por <strong>Melany Rivas y Nicole Larios G-1-1</strong> 🌸</footer>
+
+    <!-- Audio de naturaleza -->
+    <audio id="sonidoNaturaleza" src="https://cdn.pixabay.com/download/audio/2021/09/03/audio_ae1bde21c2.mp3?filename=birds-and-nature-ambient-sound-9095.mp3"></audio>
+
+    <script>
+        function mostrarMensaje() {
+            const mensajes = [
+                "🌱 ¡Cada gota de agua cuenta! Usa solo la que necesitas.",
+                "🌍 ¡Reduce, reutiliza y recicla para un futuro sostenible!",
+                "🌸 ¡Plantar un árbol es regalar vida al planeta!",
+                "💧 ¡Cuida el agua, es el tesoro más valioso que tenemos!",
+                "🌿 ¡Cambia tus hábitos hoy y salva el planeta mañana!"
+            ];
+
+            const mensajeAleatorio = mensajes[Math.floor(Math.random() * mensajes.length)];
+            document.getElementById("mensaje").textContent = mensajeAleatorio;
+
+            // Reproduce el sonido natural
+            const audio = document.getElementById("sonidoNaturaleza");
+            audio.currentTime = 0;
+            audio.play();
+        }
+    </script>
+</body>
+</html>
